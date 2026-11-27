@@ -1,0 +1,7 @@
+# Working notes and old copies: keep them off the live site
+.impeccable
+PRODUCT.md
+DESIGN.md
+README.md
+campixl-vercel-v2
+*.zip
