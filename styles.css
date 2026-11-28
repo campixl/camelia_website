@@ -138,9 +138,13 @@ a.track:hover { background: var(--white); padding-left: 18px; padding-right: 18p
 .wins .r-cobalt small, .wins .r-ink small { color: rgba(255,255,255,.82); }
 
 /* Partners wall */
-.wall { margin-left: var(--indent); display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
-.wall li { display: flex; align-items: flex-end; min-height: 132px; padding: 24px; background: var(--paper); font-size: 23px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.05; }
-.wall .wall-lead { grid-column: span 2; grid-row: span 2; background: var(--cobalt); color: var(--white); font-size: clamp(36px, 3.6vw, 52px); padding: 32px; }
+.wall { margin-left: var(--indent); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.wall li { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 18px; min-height: 150px; padding: 24px; background: var(--paper); font-size: 21px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.05; }
+.wall .wall-lead { background: var(--cobalt); color: var(--white); }
+.wall .mark { display: block; width: 34px; height: 34px; object-fit: contain; }
+.wall .wall-lead .mark { filter: brightness(0) invert(1); }
+.wall .wordmark { display: block; height: 30px; width: auto; max-width: 100%; margin-top: auto; }
+.wall li > span:only-child { margin-top: auto; }
 .wall-cta { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 40px 0 0 var(--indent); }
 .wall-cta p { font-size: 20px; font-weight: 600; max-width: 40ch; }
 
@@ -225,9 +229,11 @@ footer a:hover { color: var(--cobalt); }
   .schedule-foot p, .wall-cta p { font-size: 17px; margin-bottom: 22px; }
   .wins li { display: block; padding: 16px 52px 16px 20px; font-size: 18px; }
   .wins small { display: block; margin-top: 4px; text-align: left; }
-  .wall { grid-template-columns: repeat(2, 1fr); }
-  .wall li { min-height: 96px; padding: 18px; font-size: 19px; }
-  .wall .wall-lead { grid-row: auto; font-size: 34px; min-height: 120px; padding: 22px; }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall li { min-height: 96px; padding: 16px; font-size: clamp(16px, 5vw, 19px); overflow-wrap: anywhere; }
+  .wall li { min-height: 118px; gap: 14px; }
+  .wall .mark { width: 28px; height: 28px; }
+  .wall .wordmark { height: 24px; }
   .slip { grid-template-columns: 1fr; }
   .slip-main { padding: 26px 22px; }
   .slip-stub { flex-direction: row; align-items: center; padding: 18px 22px; border-left: 0; border-top: 2px dashed var(--ink); }
@@ -254,8 +260,8 @@ footer a:hover { color: var(--cobalt); }
 .badge-photo { grid-row: 1 / span 2; width: 104px; height: 104px; object-fit: cover; border-radius: 10px; display: block; background: var(--rule); }
 .badge-id .badge-name { margin-top: 2px; }
 .badge-id .badge-fields { margin-top: 14px; }
-.track .reels { grid-column: 2; display: flex; gap: 10px; margin-top: 20px; }
-.reels img { display: block; height: auto; width: 84px; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 8px; background: var(--rule); }
+.track .reels { grid-column: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 84px)); gap: 10px; margin-top: 20px; }
+.reels img { display: block; height: auto; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 8px; background: var(--rule); }
 .stage-photo { margin: 0 0 44px var(--indent); }
 .stage-photo img { display: block; height: auto; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; border-radius: 14px; }
 .stage-photo figcaption, .rooms figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; font-stretch: 87%; color: rgba(255,255,255,.82); }
@@ -273,7 +279,7 @@ footer a:hover { color: var(--cobalt); }
   .badge-id { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; align-items: center; margin-top: 22px; }
   .badge-photo { grid-row: 1; width: 76px; height: 76px; border-radius: 8px; }
   .badge-id .badge-fields { grid-column: 1 / -1; }
-  .reels img { width: 72px; }
+  .track .reels { grid-template-columns: repeat(4, minmax(0, 72px)); gap: 8px; }
   .stage-photo { margin-bottom: 28px; }
   .stage-photo img { aspect-ratio: 4 / 3; }
   .talks li:has(.talk-photo) { grid-template-columns: auto 1fr; }
@@ -287,3 +293,13 @@ footer a:hover { color: var(--cobalt); }
 .track-photos figcaption { margin-top: 8px; font-size: 13px; font-weight: 600; font-stretch: 87%; color: var(--muted); }
 @media (max-width: 1100px) { .track .track-photos { grid-column: 1; } }
 @media (max-width: 860px) { .track .track-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.wins li:has(> a) { padding: 0; }
+.wins li > a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; width: 100%; padding: 18px 64px 18px 26px; }
+.wins li > a:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.wins li > a .ico { margin-left: 4px; }
+@media (max-width: 860px) { .wins li > a { display: block; padding: 16px 52px 16px 20px; } }
+.track .track-photos-tall { grid-template-columns: repeat(3, minmax(0, 180px)); }
+.track-photos-tall img { aspect-ratio: 4 / 5; }
+@media (max-width: 860px) { .track .track-photos-tall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .track-photos-tall figcaption { font-size: 12px; } }
+.wall .wordmark-tall { height: 46px; }
+@media (max-width: 860px) { .wall .wordmark-tall { height: 36px; } }
