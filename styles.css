@@ -248,3 +248,36 @@ footer a:hover { color: var(--cobalt); }
   * { transition: none !important; }
 }
 .ico { width: 1em; height: 1em; flex: none; vertical-align: -0.125em; }
+
+/* Photos */
+.badge-id { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 20px; margin-top: 26px; }
+.badge-photo { grid-row: 1 / span 2; width: 104px; height: 104px; object-fit: cover; border-radius: 10px; display: block; background: var(--rule); }
+.badge-id .badge-name { margin-top: 2px; }
+.badge-id .badge-fields { margin-top: 14px; }
+.track .reels { grid-column: 2; display: flex; gap: 10px; margin-top: 20px; }
+.reels img { display: block; height: auto; width: 84px; aspect-ratio: 9 / 14; object-fit: cover; border-radius: 8px; background: var(--rule); }
+.stage-photo { margin: 0 0 44px var(--indent); }
+.stage-photo img { display: block; height: auto; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; border-radius: 14px; }
+.stage-photo figcaption, .rooms figcaption { margin-top: 10px; font-size: 13px; font-weight: 600; font-stretch: 87%; color: rgba(255,255,255,.82); }
+.talks li:has(.talk-photo) { grid-template-columns: 110px 150px minmax(0, 1fr) 200px; }
+.talk-photo { display: block; height: auto; width: 200px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; align-self: start; }
+.rooms { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 44px 0 0 var(--indent); }
+.rooms figure { margin: 0; }
+.rooms img { display: block; height: auto; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+
+@media (max-width: 1100px) {
+  .track .reels { grid-column: 1; }
+  .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .badge-id { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; align-items: center; margin-top: 22px; }
+  .badge-photo { grid-row: 1; width: 76px; height: 76px; border-radius: 8px; }
+  .badge-id .badge-fields { grid-column: 1 / -1; }
+  .reels img { width: 72px; }
+  .stage-photo { margin-bottom: 28px; }
+  .stage-photo img { aspect-ratio: 4 / 3; }
+  .talks li:has(.talk-photo) { grid-template-columns: auto 1fr; }
+  .talk-photo { grid-column: 1 / -1; width: 100%; max-width: 420px; }
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+  .rooms li:first-child { grid-column: 1 / -1; }
+}
